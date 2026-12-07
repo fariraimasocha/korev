@@ -26,6 +26,15 @@ describe('repo icons', () => {
     );
   });
 
+  it("finds an app's icon one folder down in a monorepo", async () => {
+    await mkdir(path.join(repo, 'web-app', 'app'), { recursive: true });
+    await writeFile(path.join(repo, 'web-app', 'app', 'icon.svg'), '<svg/>');
+
+    expect(await repoFavicon(repo)).toBe(
+      `data:image/svg+xml;base64,${Buffer.from('<svg/>').toString('base64')}`,
+    );
+  });
+
   it('has no favicon when the repo has no icon file', async () => {
     expect(await repoFavicon(repo)).toBeNull();
   });

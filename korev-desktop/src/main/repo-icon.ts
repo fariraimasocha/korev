@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const ICON_MAX_BYTES = 256 * 1024;
@@ -36,9 +36,19 @@ async function readIcon(file: string): Promise<string | null> {
 }
 
 export async function repoFavicon(repo: string): Promise<string | null> {
-  for (const candidate of CANDIDATES) {
-    const icon = await readIcon(path.join(repo, candidate));
-    if (icon) return icon;
+  const subdirs = (await readdir(repo, { withFileTypes: true }).catch(() => []))
+    .filter(
+      (d) =>
+        d.isDirectory() && !d.name.startsWith('.') && d.name !== 'node_modules',
+    )
+    .map((d) => d.name)
+    .sort();
+  // ponytail: one level deep only (monorepo apps); add packages/*/ when a repo needs it
+  for (const root of ['', ...subdirs]) {
+    for (const candidate of CANDIDATES) {
+      const icon = await readIcon(path.join(repo, root, candidate));
+      if (icon) return icon;
+    }
   }
   return null;
 }

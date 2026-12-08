@@ -35,6 +35,7 @@ import {
   type TurnParser,
 } from './agent-events';
 import { spawnAgent, type AgentProcess } from './agent-process';
+import { subqEnv } from './subq';
 import type { AgentGrant } from './agent-server';
 import {
   AGENTS,
@@ -772,7 +773,13 @@ export function createChats(
         : null;
       const process = spawnAgent(agent.binary, agent.args(request), {
         cwd: target.cwd,
-        env: { ...target.env, ...grant?.env, KOREV_SESSION_ID: session.id },
+        env: {
+          ...target.env,
+          ...(session.agent === 'opencode' &&
+            subqEnv(ctx.store.state.settings.subqApiKey, ctx.deps.secrets)),
+          ...grant?.env,
+          KOREV_SESSION_ID: session.id,
+        },
         onLine: (line) => {
           sinceSave += handleLine(
             session,

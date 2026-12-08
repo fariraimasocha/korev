@@ -115,6 +115,14 @@ function headlessDeps(
     systemLanguage: Intl.DateTimeFormat().resolvedOptions().locale,
     now: () => new Date(),
     newId: () => randomUUID(),
+    secrets: {
+      encrypt: () => {
+        throw new Error('Saving keys needs the Korev app');
+      },
+      decrypt: () => {
+        throw new Error('Saving keys needs the Korev app');
+      },
+    },
     chooseDirectory: async () => null,
     chooseSoundFile: async () => null,
     openPath: async () => {},

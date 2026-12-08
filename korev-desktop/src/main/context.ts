@@ -13,6 +13,7 @@ import type { AgentAccess } from './agent-server';
 import type { CommandRunner } from './command-runner';
 import type { Git } from './git';
 import type { Store } from './store';
+import type { Secrets } from './subq';
 import type { Terminals } from './terminals';
 
 export interface Notice {
@@ -39,6 +40,7 @@ export interface CoreDeps {
   systemLanguage: string;
   now(): Date;
   newId(): string;
+  secrets: Secrets;
 }
 
 export interface Context {

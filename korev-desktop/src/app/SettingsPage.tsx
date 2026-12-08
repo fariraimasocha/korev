@@ -963,6 +963,73 @@ function AgentSetup({
   return null;
 }
 
+const SUBQ_KEYS_URL = 'https://console.subq.ai/api-keys';
+
+function SubqKey({ keySet }: { keySet: boolean }) {
+  const [draft, setDraft] = useState('');
+  const [replacing, setReplacing] = useState(false);
+  const save = async (key: string | null) => {
+    try {
+      await api.setSubqApiKey(key);
+      setDraft('');
+      setReplacing(false);
+    } catch (error) {
+      toast(error instanceof Error ? error.message : String(error), 'danger');
+    }
+  };
+  return (
+    <Row
+      title="SubQ API key"
+      description={
+        <>
+          Adds SubQ Savant and SubQ Snap to opencode&apos;s models. Stored
+          encrypted in your Keychain.{' '}
+          <button
+            type="button"
+            className="text-accent hover:underline"
+            onClick={() => void api.openExternal(SUBQ_KEYS_URL)}
+          >
+            Get a key
+          </button>
+        </>
+      }
+    >
+      {keySet && !replacing ? (
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-fg-2">Key saved</span>
+          <Button size="sm" variant="ghost" onClick={() => setReplacing(true)}>
+            Replace
+          </Button>
+          <Button size="sm" variant="ghost" onClick={() => void save(null)}>
+            Remove
+          </Button>
+        </div>
+      ) : (
+        <form
+          className="flex gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void save(draft);
+          }}
+        >
+          <Input
+            aria-label="SubQ API key"
+            type="password"
+            className="w-56"
+            mono
+            value={draft}
+            placeholder="sk-…"
+            onChange={(event) => setDraft(event.target.value)}
+          />
+          <Button size="sm" type="submit" disabled={!draft.trim()}>
+            Save
+          </Button>
+        </form>
+      )}
+    </Row>
+  );
+}
+
 function AgentTab({ state, agent }: { state: AppState; agent: AgentKind }) {
   const entry = agentEntry(state, agent);
   const status = agentStatus(entry);
@@ -990,6 +1057,7 @@ function AgentTab({ state, agent }: { state: AppState; agent: AgentKind }) {
       ) : (
         <AgentSetup agent={agent} status={status} />
       )}
+      {agent === 'opencode' ? <SubqKey keySet={state.subqKeySet} /> : null}
     </div>
   );
 }

@@ -701,6 +701,8 @@ export interface Settings {
   accentColor: string;
   defaultAgent: AgentKind;
   defaultModels: Record<AgentKind, string>;
+  /** Encrypted with safeStorage; never sent to the renderer. */
+  subqApiKey: string | null;
   branchPrefix: string;
   workspacesRoot: string;
   defaultEffort: Record<AgentKind, string>;
@@ -1067,6 +1069,7 @@ export interface AppState {
   planLimits: PlanLimits;
   spotlights: Record<string, string>;
   agents: AgentAvailability[];
+  subqKeySet: boolean;
   editors: EditorApp[];
   remote: RemoteStatus;
   dictation: DictationStatus;

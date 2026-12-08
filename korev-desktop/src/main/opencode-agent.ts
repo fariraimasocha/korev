@@ -14,6 +14,7 @@ import {
   type TurnParser,
 } from './agent-events';
 import type { TurnRequest } from './agents';
+import { SUBQ_MODEL_LABELS } from './subq';
 
 const PLAN_AGENT = 'plan';
 const TOOL_CALLS_FINISH = 'tool-calls';
@@ -153,5 +154,5 @@ export function parseOpencodeModels(stdout: string): AgentModel[] {
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
-    .map((id) => ({ id, label: id }));
+    .map((id) => ({ id, label: SUBQ_MODEL_LABELS[id] ?? id }));
 }

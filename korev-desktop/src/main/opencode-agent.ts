@@ -1,3 +1,4 @@
+import { stripVTControlCharacters } from 'node:util';
 import type { AgentAccount, AgentModel, ChatItem } from '../shared/model';
 import {
   claudeTodos,
@@ -7,7 +8,6 @@ import {
   DETAIL_MAX_CHARS,
   num,
   OUTPUT_MAX_CHARS,
-  parseJsonLine,
   record,
   str,
   type JsonRecord,
@@ -138,12 +138,16 @@ export function createOpencodeParser(cwd: string): TurnParser {
   };
 }
 
-export function parseOpencodeAccount(stdout: string): AgentAccount | null {
-  const integrations = parseJsonLine(stdout);
-  if (!Array.isArray(integrations)) return null;
-  const names = integrations.map((entry) => str(record(entry).name));
+// `opencode auth list` prints a styled list, e.g. "●  OpenAI \x1b[90mapi".
+// opencode works without credentials too (free OpenCode Zen models), so a
+// successful run always counts as signed in.
+export function parseOpencodeAccount(stdout: string): AgentAccount {
+  const names = stripVTControlCharacters(stdout)
+    .split('\n')
+    .map((line) => /^●\s+(.+?)\s+\S+$/.exec(line.trim())?.[1])
+    .filter(Boolean);
   return {
-    method: names.filter(Boolean).join(', ') || null,
+    method: names.join(', ') || 'OpenCode Zen',
     email: null,
     organization: null,
   };

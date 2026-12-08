@@ -151,7 +151,10 @@ const CODEX_SIGNED_IN = {
 
 const OPENCODE_INSTALLED = {
   'opencode --version': { stdout: '2.4.0' },
-  'opencode auth list --format json': { stdout: '[]' },
+  'opencode auth list': {
+    stdout:
+      '┌  Credentials \x1b[90m~/.local/share/opencode/auth.json\n│\n●  OpenAI \x1b[90mapi\n│\n●  Z.AI \x1b[90mapi\n│\n└  2 credentials\n',
+  },
   'opencode models': {
     stdout: 'opencode/big-pickle\nanthropic/claude-sonnet-5-5\n',
   },
@@ -221,7 +224,7 @@ describe('detecting opencode', () => {
 
     expect(detected(agents, 'opencode')).toMatchObject({
       version: '2.4.0',
-      account: { method: null },
+      account: { method: 'OpenAI, Z.AI' },
       models: [
         { id: 'opencode/big-pickle', label: 'opencode/big-pickle' },
         {

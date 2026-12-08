@@ -5,6 +5,7 @@ export interface Secrets {
 
 export const SUBQ_MODEL_LABELS: Record<string, string> = {
   'subq/subq-savant-latest': 'SubQ Savant',
+  'subq/subq-savant-1.4': 'SubQ Savant 1.4',
   'subq/subq-snap-1.3': 'SubQ Snap',
 };
 

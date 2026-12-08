@@ -282,12 +282,7 @@ export const AGENTS: Record<AgentKind, AgentDefinition> = {
     parser: createOpencodeParser,
     usage: async () => null,
     async account(run, env) {
-      const result = await probe(run, env, 'opencode', [
-        'auth',
-        'list',
-        '--format',
-        'json',
-      ]);
+      const result = await probe(run, env, 'opencode', ['auth', 'list']);
       return result ? parseOpencodeAccount(result.stdout) : null;
     },
     async models(run, env) {

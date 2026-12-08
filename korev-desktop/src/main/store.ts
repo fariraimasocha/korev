@@ -94,6 +94,7 @@ export function defaultSettings(home: string): Settings {
       opencode: '',
       antigravity: '',
     },
+    subqApiKey: null,
     branchPrefix: '',
     workspacesRoot: path.join(home, 'korev', 'workspaces'),
     defaultEffort: DEFAULT_EFFORT,

@@ -10,6 +10,7 @@ import {
   Notification,
   powerMonitor,
   powerSaveBlocker,
+  safeStorage,
   screen,
   shell,
   Tray,
@@ -442,6 +443,11 @@ async function createKorevApp(): Promise<Korev> {
     systemLanguage: app.getPreferredSystemLanguages()[0] ?? FALLBACK_LANGUAGE,
     now: () => new Date(),
     newId: () => randomUUID(),
+    secrets: {
+      encrypt: (text) => safeStorage.encryptString(text).toString('base64'),
+      decrypt: (encrypted) =>
+        safeStorage.decryptString(Buffer.from(encrypted, 'base64')),
+    },
     chooseDirectory,
     chooseSoundFile,
     openPath: async (target) => {

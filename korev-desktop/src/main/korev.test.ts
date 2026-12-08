@@ -322,6 +322,11 @@ describe('Korev core', { timeout: TEST_TIMEOUT_MS }, () => {
       systemLanguage: SYSTEM_LANGUAGE,
       now: () => new Date(Date.now() + clockOffsetMs),
       newId: () => randomUUID(),
+      secrets: {
+        encrypt: (text) => `sealed:${Buffer.from(text).toString('hex')}`,
+        decrypt: (sealed) =>
+          Buffer.from(sealed.slice('sealed:'.length), 'hex').toString(),
+      },
       chooseDirectory: async () => chosenDirectory,
       chooseSoundFile: async () => chosenSoundFile,
       openPath: async () => undefined,
@@ -475,6 +480,26 @@ describe('Korev core', { timeout: TEST_TIMEOUT_MS }, () => {
     expect(applyRemote).toHaveBeenCalledWith(
       expect.objectContaining({ remoteAccess: true }),
     );
+  });
+
+  it('keeps the SubQ key encrypted and out of every emitted state', async () => {
+    const key = 'sk-subq-secret';
+    emit.mockClear();
+    await korev.api.setSubqApiKey(key);
+    expect(korev.settings().subqApiKey).toBe(
+      `sealed:${Buffer.from(key).toString('hex')}`,
+    );
+    await korev.api.updateSettings({ subqApiKey: null });
+    expect(korev.settings().subqApiKey).not.toBeNull();
+    const state = await korev.api.getState();
+    expect(state.subqKeySet).toBe(true);
+    expect(JSON.stringify(state)).not.toContain(korev.settings().subqApiKey);
+    expect(JSON.stringify(emit.mock.calls)).not.toContain(key);
+    expect(JSON.stringify(emit.mock.calls)).not.toContain(
+      korev.settings().subqApiKey,
+    );
+    await korev.api.setSubqApiKey(null);
+    expect((await korev.api.getState()).subqKeySet).toBe(false);
   });
 
   it('answers the user CLI at the URL in its file until shutdown', async () => {

@@ -48,6 +48,7 @@ import {
 } from '../shared/workspaces';
 import { startAgentServer, USER_CLI_SESSION } from './agent-server';
 import { detectAgents, reconcileDefaultModels } from './agents';
+import { subqEnv } from './subq';
 import type { Dictation } from './dictation';
 import type { RemoteAccess } from './remote-access';
 import { askScratchPath, askWorktreePath } from './ask-worktrees';
@@ -535,7 +536,7 @@ export async function createKorev(deps: KorevDeps): Promise<Korev> {
       askChats,
       runs: store.state.runs,
       automations: store.state.automations,
-      settings,
+      settings: { ...settings, subqApiKey: null },
       runtime: Object.fromEntries(
         workspaces.map((ws) => [ws.id, ctx.runtime(ws.id)]),
       ),
@@ -545,6 +546,7 @@ export async function createKorev(deps: KorevDeps): Promise<Korev> {
       planLimits: ctx.planLimits,
       spotlights: spotlight.active(),
       agents,
+      subqKeySet: Boolean(settings.subqApiKey),
       editors,
       remote: deps.remote.status(),
       dictation: deps.dictation.status(),
@@ -1367,13 +1369,24 @@ export async function createKorev(deps: KorevDeps): Promise<Korev> {
   }
 
   async function refreshAgents() {
-    agents = await detectAgents(deps.run, deps.env);
+    agents = await detectAgents(deps.run, deps.env, {
+      opencode: subqEnv(store.state.settings.subqApiKey, deps.secrets),
+    });
     await updateSettings({
       defaultModels: reconcileDefaultModels(
         store.state.settings.defaultModels,
         agents,
       ),
     });
+  }
+
+  async function setSubqApiKey(key: string | null) {
+    store.state.settings.subqApiKey = key?.trim()
+      ? deps.secrets.encrypt(key.trim())
+      : null;
+    store.save();
+    ctx.emitState();
+    await refreshAgents();
   }
 
   async function checkForUpdates() {
@@ -1427,6 +1440,7 @@ export async function createKorev(deps: KorevDeps): Promise<Korev> {
   const api: KorevApi = {
     getState: async () => snapshot(),
     refreshAgents,
+    setSubqApiKey,
     async addRepo() {
       const dir = await deps.chooseDirectory();
       if (!dir) return ok(null);
@@ -1923,7 +1937,8 @@ export async function createKorev(deps: KorevDeps): Promise<Korev> {
         : fail(result.stderr.trim() || `Could not open ${editor.label}`);
     },
     openExternal: (url) => deps.openExternal(url),
-    updateSettings,
+    // The SubQ key only changes through setSubqApiKey, which encrypts it.
+    updateSettings: ({ subqApiKey: _key, ...patch }) => updateSettings(patch),
     async enableCommitSigning() {
       const enabled = await enableCommitSigning(
         deps.run,

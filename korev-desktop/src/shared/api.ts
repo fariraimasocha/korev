@@ -52,6 +52,7 @@ import type { NewWorkspaceLink } from './korev-link';
 export interface KorevApi {
   getState(): Promise<AppState>;
   refreshAgents(): Promise<void>;
+  setSubqApiKey(key: string | null): Promise<void>;
   addRepo(): Promise<Result<Repo | null>>;
   cloneRepo(url: string): Promise<Result<Repo>>;
   importFromConductor(): Promise<{ repos: number; settings: number }>;

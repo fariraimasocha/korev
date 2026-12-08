@@ -61,6 +61,15 @@ Has one tab per agent. Each tab shows whether the CLI is **Connected**, **Not si
 | Ask chats follow the same behavior | Off     | Shows when **Ask before tool calls** is off. Ask chats run commands without asking too. See [Permissions](../concepts/permissions.mdx).         |
 | Let agents coordinate other agents | On      | Workspace agents get the `korev` command to start and message workers in linked workspaces. See [Orchestration](../concepts/orchestration.mdx). |
 
+### SubQ models
+
+The opencode tab has a **SubQ API key** field. Paste a key from [console.subq.ai](https://console.subq.ai/api-keys) and press **Save**. opencode's model list then includes **SubQ Savant** and **SubQ Snap**.
+
+- Korev encrypts the key with your macOS Keychain and saves only the encrypted text.
+- Korev gives the key to opencode only when it starts opencode. Your `~/.config/opencode/opencode.json` stays unchanged.
+- **Replace** swaps in a new key. **Remove** deletes it, and the SubQ models leave the list.
+- opencode must be installed and signed in for its models to show.
+
 ## Git
 
 | Setting                        | Default              | What it does                                                                                                                                                                 |

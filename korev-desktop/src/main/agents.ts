@@ -331,8 +331,13 @@ async function detectAgent(
 export function detectAgents(
   run: CommandRunner,
   env: NodeJS.ProcessEnv,
+  agentEnv: Partial<Record<AgentKind, Record<string, string>>> = {},
 ): Promise<AgentAvailability[]> {
-  return Promise.all(AGENT_KINDS.map((agent) => detectAgent(agent, run, env)));
+  return Promise.all(
+    AGENT_KINDS.map((agent) =>
+      detectAgent(agent, run, { ...env, ...agentEnv[agent] }),
+    ),
+  );
 }
 
 export function reconcileDefaultModels(

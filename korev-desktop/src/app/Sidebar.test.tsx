@@ -72,6 +72,35 @@ function repoHeader(name: string) {
   return section.querySelector('[aria-expanded]') as HTMLElement;
 }
 
+describe('Sidebar logo', () => {
+  function setScreen(width: number, height: number) {
+    Object.defineProperty(window.screen, 'width', {
+      value: width,
+      configurable: true,
+    });
+    Object.defineProperty(window.screen, 'height', {
+      value: height,
+      configurable: true,
+    });
+  }
+
+  it('shows in fullscreen, including when the app opens in fullscreen', () => {
+    setScreen(window.innerWidth, window.innerHeight);
+    render(<Sidebar state={state} />);
+    expect(screen.queryByLabelText('Korev')).not.toBeNull();
+  });
+
+  it('hides in a window and appears after the window goes fullscreen', () => {
+    setScreen(window.innerWidth + 200, window.innerHeight + 200);
+    render(<Sidebar state={state} />);
+    expect(screen.queryByLabelText('Korev')).toBeNull();
+
+    setScreen(window.innerWidth, window.innerHeight);
+    fireEvent(window, new Event('resize'));
+    expect(screen.queryByLabelText('Korev')).not.toBeNull();
+  });
+});
+
 describe('Sidebar repo groups', () => {
   it('collapses repos without active workspaces by default', () => {
     render(<Sidebar state={state} />);

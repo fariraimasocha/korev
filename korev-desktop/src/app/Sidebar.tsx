@@ -63,7 +63,7 @@ import {
   selectWorkspace,
   toggleCompactNav,
 } from './actions';
-import { api, on } from './bridge';
+import { api } from './bridge';
 import { askRepoNames, repoInitials, timeAgo } from '../shared/format';
 import {
   ASK_DRAG_TYPE,
@@ -1968,6 +1968,26 @@ export function AddRepositoryMenu({
   );
 }
 
+// ponytail: native macOS fullscreen is the only way the window covers the whole
+// screen (a zoomed window stops at the menu bar), so this needs no IPC and is
+// right at launch too. Hidden-menu-bar zoom would count as fullscreen.
+function isFullscreen(): boolean {
+  return (
+    window.innerWidth >= window.screen.width &&
+    window.innerHeight >= window.screen.height
+  );
+}
+
+function useFullscreen(): boolean {
+  const [fullscreen, setFullscreen] = useState(isFullscreen);
+  useEffect(() => {
+    const update = () => setFullscreen(isFullscreen());
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return fullscreen;
+}
+
 export function Sidebar({ state }: { state: AppState }) {
   const selectedId = useUi((ui) => {
     if (ui.page.kind === 'grid')
@@ -1981,8 +2001,7 @@ export function Sidebar({ state }: { state: AppState }) {
   const workspacesOf = (repo: Repo) =>
     active.filter((ws) => ws.repoId === repo.id && !isAcrossRepos(leads, ws));
   const asksOf = (repo: Repo) => asks.byRepo.get(repo.id) ?? [];
-  const [fullscreen, setFullscreen] = useState(false);
-  useEffect(() => on('fullscreen', setFullscreen), []);
+  const fullscreen = useFullscreen();
   return (
     <nav
       aria-label="Workspaces"

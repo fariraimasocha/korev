@@ -582,11 +582,6 @@ const createWindow = (korev: Korev) => {
     },
   });
   rememberBounds(mainWindow, korev);
-  // The sidebar logo moves into the traffic lights' spot when they hide.
-  const sendFullscreen = (fullscreen: boolean) =>
-    mainWindow.webContents.send(eventChannel('fullscreen'), fullscreen);
-  mainWindow.on('enter-full-screen', () => sendFullscreen(true));
-  mainWindow.on('leave-full-screen', () => sendFullscreen(false));
   mainWindow.on('closed', () => setHandsFree(false));
   loadRenderer(mainWindow);
 };

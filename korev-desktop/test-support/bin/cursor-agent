@@ -1,0 +1,14 @@
+#!/bin/sh
+case " $* " in
+  " --version ") echo "grok 9.9.9"; exit 0 ;;
+  " whoami ") echo "Logged in as fake@example.com"; exit 0 ;;
+  " models ") printf 'Available models:\n  * cursor-fake (default)\n'; exit 0 ;;
+esac
+prompt=$(cat)
+if [ -d .context ]; then
+  printf '%s' "$prompt" > .context/cursor-prompt
+  printf '%s' "$*" > .context/cursor-args
+fi
+printf '%s\n' '{"type":"system","subtype":"init","session_id":"ses_fake"}'
+printf '%s\n' '{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]},"session_id":"ses_fake"}'
+printf '%s\n' '{"type":"result","subtype":"success","is_error":false,"result":"Done.","session_id":"ses_fake","request_id":"req_fake","duration_ms":1}'

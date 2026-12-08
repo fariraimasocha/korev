@@ -1,12 +1,18 @@
 import type { ExplainerRef } from './explainer';
 
-export type AgentKind = 'claude' | 'codex' | 'opencode' | 'antigravity';
+export type AgentKind =
+  | 'claude'
+  | 'codex'
+  | 'opencode'
+  | 'antigravity'
+  | 'cursor';
 
 export const AGENT_KINDS: readonly AgentKind[] = [
   'claude',
   'codex',
   'opencode',
   'antigravity',
+  'cursor',
 ];
 
 export const AGENT_LABELS: Record<AgentKind, string> = {
@@ -14,6 +20,7 @@ export const AGENT_LABELS: Record<AgentKind, string> = {
   codex: 'Codex',
   opencode: 'opencode',
   antigravity: 'Antigravity',
+  cursor: 'Cursor',
 };
 
 export interface AgentFeatures {
@@ -26,6 +33,7 @@ export const AGENT_FEATURES: Record<AgentKind, AgentFeatures> = {
   codex: { interactive: false, fast: true },
   opencode: { interactive: false, fast: false },
   antigravity: { interactive: false, fast: false },
+  cursor: { interactive: false, fast: false },
 };
 
 export const STOP_BEFORE_SWITCHING =
@@ -46,6 +54,7 @@ export const EFFORT_LEVELS: Record<AgentKind, readonly string[]> = {
   codex: ['low', 'medium', 'high', 'xhigh', 'max'],
   opencode: [],
   antigravity: [],
+  cursor: [],
 };
 
 export const DEFAULT_EFFORT: Record<AgentKind, string> = {
@@ -53,6 +62,7 @@ export const DEFAULT_EFFORT: Record<AgentKind, string> = {
   codex: 'medium',
   opencode: '',
   antigravity: 'high',
+  cursor: '',
 };
 
 export function effortLevels(

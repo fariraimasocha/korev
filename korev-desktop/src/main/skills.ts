@@ -15,6 +15,7 @@ const SKILL_DIRS: Record<AgentKind, string[]> = {
     '.gemini/antigravity-cli/skills',
     '.gemini/skills',
   ],
+  cursor: ['.cursor/skills'],
 };
 
 async function isSkill(dir: string, name: string): Promise<boolean> {

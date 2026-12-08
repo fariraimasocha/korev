@@ -93,6 +93,7 @@ export function defaultSettings(home: string): Settings {
       codex: '',
       opencode: '',
       antigravity: '',
+      cursor: '',
     },
     subqApiKey: null,
     branchPrefix: '',

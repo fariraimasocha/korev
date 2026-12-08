@@ -28,6 +28,13 @@ import {
   createAntigravityParser,
   parseAntigravityModels,
 } from './antigravity-agent';
+import {
+  createCursorParser,
+  CURSOR_BINARY,
+  cursorArgs,
+  parseCursorAccount,
+  parseCursorModels,
+} from './cursor-agent';
 
 const VERSION_PATTERN = /\d+\.\d+\.\d+\S*/;
 const PROBE_TIMEOUT_MS = 15_000;
@@ -310,6 +317,22 @@ export const AGENTS: Record<AgentKind, AgentDefinition> = {
     async models(run, env) {
       const result = await probe(run, env, ANTIGRAVITY_BINARY, ['models']);
       return result ? parseAntigravityModels(result.stdout) : [];
+    },
+  },
+  cursor: {
+    binary: CURSOR_BINARY,
+    input: 'prompt',
+    args: cursorArgs,
+    prompt: contextPrompt,
+    parser: createCursorParser,
+    usage: async () => null,
+    async account(run, env) {
+      const result = await probe(run, env, CURSOR_BINARY, ['whoami']);
+      return result ? parseCursorAccount(result.stdout) : null;
+    },
+    async models(run, env) {
+      const result = await probe(run, env, CURSOR_BINARY, ['models']);
+      return result ? parseCursorModels(result.stdout) : [];
     },
   },
 };

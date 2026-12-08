@@ -56,6 +56,9 @@ const CLAUDE_INPUT_FIELDS: Record<string, string> = {
   target_directory: 'pattern',
 };
 
+// No --add-dir: cursor-agent refuses folders the user hasn't trusted in Cursor,
+// and folders that overlap. With bypassPermissions it reads and writes outside
+// the workspace anyway (attachments, the repo's .git for commits).
 export function cursorArgs(request: TurnRequest): string[] {
   const readOnly = request.planMode || request.readOnly;
   const session = request.resumeId
@@ -73,7 +76,6 @@ export function cursorArgs(request: TurnRequest): string[] {
     readOnly ? 'plan' : 'bypassPermissions',
     ...(request.model ? ['--model', request.model] : []),
     ...(request.effort ? ['--reasoning-effort', request.effort] : []),
-    ...request.addDirs.flatMap((dir) => ['--add-dir', dir]),
     ...session,
   ];
 }

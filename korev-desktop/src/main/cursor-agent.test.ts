@@ -57,7 +57,7 @@ describe('cursor-agent args', () => {
     ]);
   });
 
-  it('resumes or forks a session in plan mode with a model and extra folders', () => {
+  it('resumes or forks a session in plan mode with a model, without extra folders', () => {
     const args = cursorArgs({
       ...REQUEST,
       planMode: true,
@@ -74,8 +74,6 @@ describe('cursor-agent args', () => {
       'plan',
       '--model',
       'grok-4.7',
-      '--add-dir',
-      '/other',
       '--resume',
       'abc',
       '--fork-session',

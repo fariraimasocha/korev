@@ -6,4 +6,5 @@ export const AGENT_ICONS: Record<AgentKind, IconName> = {
   codex: 'hexagon',
   opencode: 'square-terminal',
   antigravity: 'orbit',
+  cursor: 'mouse-pointer-2',
 };

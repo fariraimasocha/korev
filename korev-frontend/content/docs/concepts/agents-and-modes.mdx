@@ -5,12 +5,13 @@ description: 'The agents Korev runs, their models and effort, and plan mode.'
 
 ## Agents
 
-Korev runs four agents:
+Korev runs five agents:
 
 - **Claude Code**, through the `claude` CLI.
 - **Codex**, through the `codex` CLI.
 - **opencode**, through the `opencode` CLI.
 - **Antigravity**, Google's agent for Gemini models, through the `agy` CLI.
+- **Cursor**, through the `cursor-agent` CLI. Its models include Cursor's own and other providers' models.
 
 Korev finds them on your PATH and uses their own sign-in. MCP servers, skills and other agent config also come from each CLI's own config.
 
@@ -30,11 +31,11 @@ The **+** menu also opens **Claude Code in a terminal** and **Codex in a termina
 
 Use the chips under the composer:
 
-- **Model**: Claude Opus 5.5 (the default), Sonnet 5.5, Fable 5.2, Fable 5.1 and Haiku 4.5. For Codex, opencode and Antigravity, Korev lists the models that the CLI reports. Type when the model menu is open to search it by model name or agent name, and press Enter to pick the first match.
+- **Model**: Claude Opus 5.5 (the default), Sonnet 5.5, Fable 5.2, Fable 5.1 and Haiku 4.5. For Codex, opencode, Antigravity and Cursor, Korev lists the models that the CLI reports. Type when the model menu is open to search it by model name or agent name, and press Enter to pick the first match.
 - **Effort**: Claude has low, medium, high (the default), xhigh and max. For Codex, Korev shows the levels the chosen model supports, such as low, medium (the default), high, xhigh, max and ultra. Press ⌘⇧/ to cycle.
 - **Fast mode**: press ⌘⇧E or the zap chip.
 
-opencode and Antigravity have no effort or fast mode in Korev, so Korev hides those chips in their chats.
+opencode, Antigravity and Cursor have no effort or fast mode in Korev, so Korev hides those chips in their chats.
 
 **Loadout** (Settings → Default models) pins up to five models to the top of the picker. Press ⌃⌘1 to ⌃⌘5 to pick one.
 
@@ -89,6 +90,13 @@ To start every chat in plan mode, turn on **Settings → Default models → Star
 - Korev shows no usage ring and no thinking for Antigravity chats. The `agy` CLI does not report them.
 - A duplicated Antigravity chat starts a new conversation. The `agy` CLI cannot copy a conversation, and two chats that share one would mix their messages.
 - Ask chats on Antigravity use `--mode plan`.
+
+## What Cursor does not do yet
+
+- Cursor never asks before a tool call. Korev runs `cursor-agent` with `--permission-mode bypassPermissions`, so it approves its own tool calls, and **Ask before tool calls** does not apply.
+- Cursor cannot ask you a question during a turn.
+- Korev shows no usage ring for Cursor chats.
+- Plan mode and Ask chats on Cursor use `--permission-mode plan`.
 
 ## Review model
 

@@ -93,6 +93,7 @@ export function defaultSettings(home: string): Settings {
       codex: '',
       opencode: '',
       antigravity: '',
+      cursor: '',
     },
     branchPrefix: '',
     workspacesRoot: path.join(home, 'korev', 'workspaces'),

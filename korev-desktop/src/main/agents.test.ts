@@ -293,6 +293,7 @@ describe('reconcileDefaultModels', () => {
           codex: '',
           opencode: '',
           antigravity: '',
+          cursor: '',
         },
         READY,
       ),
@@ -301,6 +302,7 @@ describe('reconcileDefaultModels', () => {
       codex: 'gpt-max',
       opencode: '',
       antigravity: '',
+      cursor: '',
     });
   });
 
@@ -313,10 +315,22 @@ describe('reconcileDefaultModels', () => {
 
     expect(
       reconcileDefaultModels(
-        { claude: 'gone', codex: '', opencode: '', antigravity: '' },
+        {
+          claude: 'gone',
+          codex: '',
+          opencode: '',
+          antigravity: '',
+          cursor: '',
+        },
         notReady,
       ),
-    ).toEqual({ claude: 'gone', codex: '', opencode: '', antigravity: '' });
+    ).toEqual({
+      claude: 'gone',
+      codex: '',
+      opencode: '',
+      antigravity: '',
+      cursor: '',
+    });
   });
 });
 

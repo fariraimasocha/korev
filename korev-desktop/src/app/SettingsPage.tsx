@@ -853,6 +853,7 @@ const SIGN_IN_COMMANDS: Record<AgentKind, string> = {
   codex: 'codex login',
   opencode: 'opencode auth login',
   antigravity: 'agy',
+  cursor: 'cursor-agent login',
 };
 
 function agentStatus(entry: AgentAvailability | undefined): AgentStatus {

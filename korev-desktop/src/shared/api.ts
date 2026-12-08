@@ -358,6 +358,7 @@ export interface KorevEvents {
   toast: Toast;
   announce: Announcement;
   listening: ListeningState;
+  fullscreen: boolean;
 }
 
 export type Unsubscribe = () => void;

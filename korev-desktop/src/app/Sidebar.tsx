@@ -63,7 +63,7 @@ import {
   selectWorkspace,
   toggleCompactNav,
 } from './actions';
-import { api } from './bridge';
+import { api, on } from './bridge';
 import { askRepoNames, repoInitials, timeAgo } from '../shared/format';
 import {
   ASK_DRAG_TYPE,
@@ -1981,6 +1981,8 @@ export function Sidebar({ state }: { state: AppState }) {
   const workspacesOf = (repo: Repo) =>
     active.filter((ws) => ws.repoId === repo.id && !isAcrossRepos(leads, ws));
   const asksOf = (repo: Repo) => asks.byRepo.get(repo.id) ?? [];
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => on('fullscreen', setFullscreen), []);
   return (
     <nav
       aria-label="Workspaces"
@@ -1992,6 +1994,39 @@ export function Sidebar({ state }: { state: AppState }) {
           DRAG_REGION,
         )}
       >
+        {/* Website logo (korev-frontend/components/ds/Logo.tsx), lined up with the
+            nav icons. Only in fullscreen, where the traffic lights are hidden. */}
+        {fullscreen && (
+          <span
+            aria-label="Korev"
+            className="mr-auto ml-2 flex items-center gap-2 text-sm font-semibold text-fg-1"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+              className="block flex-none"
+            >
+              <rect
+                x="5"
+                y="4"
+                width="4.5"
+                height="24"
+                rx="1.2"
+                fill="var(--fg-1)"
+              />
+              <path
+                d="M25 5.5 15 16l10 10.5"
+                stroke="var(--accent)"
+                strokeWidth="4.5"
+                strokeLinecap="square"
+              />
+            </svg>
+            korev
+          </span>
+        )}
         <CustomizeSidebarMenu />
         <HandsFreeButton />
         <IconButton
